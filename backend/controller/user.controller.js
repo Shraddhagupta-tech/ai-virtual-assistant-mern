@@ -57,6 +57,8 @@ export const askToAssistant = async (req, res) => {
   try {
     const { command } = req.body;
     const user = await User.findById(req.userId);
+    user.history.push(command)
+    user.save()
     const userName = user.name;
     const assistantName = user.assistantName;
     // console.log("User name:", user?.name);
@@ -111,6 +113,7 @@ export const askToAssistant = async (req, res) => {
           .status(400)
           .json({ response: "I didn't understand that command" });
     }
+    
   } catch (error) {
     console.log("Ask to assistant error: ", error);
     return res.status(500).json({ response: "askToAssistant error" });

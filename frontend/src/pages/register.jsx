@@ -16,26 +16,36 @@ const Register = () => {
   const { serverUrl, userdata, setUserdata } = useContext(userDataContext);
   const navigate = useNavigate();
   useContext(userDataContext);
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setLoading(true);
-    try {
-      let result = await axios.post(
-        `${serverUrl}/api/auth/register`,
-        { name, email, password },
-        { withCredential: true },
-        setUserdata(result.data),
-        navigate("/customize")
-      );
-      console.log(result.data);
-      setLoading(false);
-    } catch (error) {
-      console.log(error);
-      setErr(error.response.data.message);
-      setLoading(false);
-      setUserdata(null);
-    }
-  };
+  
+const handleSubmit = async (e) => {
+  e.preventDefault();
+  setLoading(true);
+
+  try {
+    const result = await axios.post(
+      `${serverUrl}/api/auth/register`,
+      { name, email, password },
+      { withCredentials: true }
+    );
+
+    console.log(result.data);
+
+    setUserdata(result.data);
+    navigate("/customize");
+
+  } catch (error) {
+    console.log(error);
+
+    setErr(
+      error.response?.data?.message || error.message
+    );
+
+    setUserdata(null);
+  } finally {
+    setLoading(false);
+  }
+};
+
   return (
     <div
       className="w-full h-screen bg-cover flex justify-center items-center"
