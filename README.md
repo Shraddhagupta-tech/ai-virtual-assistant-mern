@@ -1,13 +1,13 @@
 
 # Virtual Code AI – Intelligent Virtual Assistant
 
-An AI-powered virtual assistant platform built with the **MERN stack**, integrating the **Groq API** to deliver personalized AI conversations through text and voice.
+An AI-powered virtual assistant platform built with the **MERN stack**, integrating the **Groq API** to deliver personalized AI conversations through voice.
 
 Virtual Code AI enables users to create and customize multiple AI assistants, define their personalities, interact through voice or text, and execute everyday actions using natural language commands.
 
 ## Demo
 
-- **Video Demonstration:** YouTube Demo – Coming Soon
+- **Video Demonstration:** https://youtu.be/HjOu0GRa_Mo
 
 ## Key Features
 
@@ -15,6 +15,7 @@ Virtual Code AI enables users to create and customize multiple AI assistants, de
 - **Custom AI Assistants:** Create personalized virtual assistants with custom names and predefined avatar images.
 - **AI-Powered Conversations:** Context-aware conversations powered by the Groq API.
 - **Voice Interaction:** Communicate with assistants using voice input and spoken AI responses.
+-  **Language Support:** Supports both Hindi and English, allowing users to communicate in either language.
 - **Conversation History:** Persist and retrieve previous conversations.
 - **Smart Actions:** Execute commands such as opening websites, searching Google, and playing YouTube videos.
 - **Personalized Responses:** Configure assistant-specific instructions to influence response behavior.
