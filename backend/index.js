@@ -21,7 +21,6 @@ app.use("/api/user", userRouter);
 
 app.listen(port, () => {
   connectDb();
-  console.log("server connected");
 });
 
 app.get("/", async(req, res) => {

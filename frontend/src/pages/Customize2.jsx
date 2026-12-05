@@ -24,11 +24,7 @@ function Customize2() {
       );
       setLoading(false);
       setUserdata(result.data);
-      console.log(result.data);
-      console.log("User Data:", userdata);
-      console.log("Assistant Image:", userdata?.assistantImg);
-      console.log("Assistant Name:", userdata?.assistantName);
-        navigate("/");
+      navigate("/");
     } catch (error) {
       setLoading(false);
       console.log(error);
@@ -57,8 +53,6 @@ function Customize2() {
           className="min-w-75 h-15 mt-7.5 text-black font-semibold bg-white rounded-full text-[19px] cursor-pointer "
           disabled={loading}
           onClick={() => {
-            console.log("clicked");
-            console.log(assistantName);
             handleUpdateAssistant();
           }}
         >

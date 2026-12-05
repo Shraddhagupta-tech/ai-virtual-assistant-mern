@@ -25,7 +25,7 @@ function Home() {
         withCredentials: true,
       });
       setUserdata(null);
-      navigate("/signin");
+      navigate("/login");
     } catch (error) {
       setUserdata(null);
       console.log(error);
@@ -36,7 +36,6 @@ function Home() {
     if (!isSpeakingRef.current && !isRecognizingRef.current) {
       try {
         recognitionRef.current?.start();
-        console.log("recognition requested to start");
       } catch (error) {
         if (error.name !== "InvalidStateError") {
           console.error("Recognition start error: ", error);
@@ -69,7 +68,7 @@ function Home() {
     speak(response);
     if (type === "google_search") {
       const query = encodeURIComponent(userInput.trim());
-      console.log(query);
+
       window.open(`https://www.google.com/search?q=${query}`, "_blank");
     } else if (type === "youtube_search") {
       const query = encodeURIComponent(userInput);
@@ -90,7 +89,6 @@ function Home() {
     } else if (type === "facebook_open") {
       window.open("https://www.facebook.com/", "_blank");
     } else if (type === "weather-show") {
-      console.log("Weather condition executed");
       const query = encodeURIComponent(`weather ${userInput || "today"}`);
       window.open(`https://www.google.com/search?q=${query}`, "_blank");
     }
@@ -100,10 +98,10 @@ function Home() {
     const SpeechRecognition =
       window.SpeechRecognition || window.webkitSpeechRecognition;
 
-  if (!SpeechRecognition) {
-    console.error("Speech Recognition is not supported in this browser");
-    return;
-  }
+    if (!SpeechRecognition) {
+      console.error("Speech Recognition is not supported in this browser");
+      return;
+    }
     const recognition = new SpeechRecognition();
     recognition.continuous = true;
     recognition.lang = "en-US";
@@ -115,7 +113,6 @@ function Home() {
       if (isMounted && !isSpeakingRef.current && !isRecognizingRef.current) {
         try {
           recognition.start();
-          console.log("Recognition requested to start");
         } catch (error) {
           if (error.name !== "InvalidStateError") {
             console.log(error);
@@ -125,32 +122,10 @@ function Home() {
     }, 1000);
 
     recognition.onstart = () => {
-      console.log("recognition started");
       isRecognizingRef.current = true;
       setListening(true);
     };
-    // recognition.onend = () => {
-    //   console.log("recognition ended");
-    //   isRecognizingRef.current = false;
-    //   setListening(false);
-    //   if (isMounted && !isSpeakingRef.current) {
-    //     setTimeout(() => {
-    //       if (isMounted) {
-    //         try {
-    //           recognition.start();
-    //           console.log("recognition restarted");
-    //         } catch (e) {
-    //           if (e.name !== "InvalidStateError") {
-    //             console.log(e);
-    //           }
-    //         }
-    //       }
-    //     }, 1000);
-    //   }
-    // };
     recognition.onend = () => {
-      console.log("Recognition ended");
-
       isRecognizingRef.current = false;
       setListening(false);
 
@@ -171,7 +146,6 @@ function Home() {
           if (isMounted) {
             try {
               recognition.start();
-              console.log("recognition started after error ");
             } catch (error) {
               if (e.name !== "InvalidStateError") {
                 console.log(error);
@@ -183,7 +157,6 @@ function Home() {
     };
     recognition.onresult = async (e) => {
       const transcript = e.results[e.results.length - 1][0].transcript.trim();
-      console.log("heard: ", transcript);
 
       if (
         transcript.toLowerCase().includes(userdata.assistantName.toLowerCase())
@@ -194,7 +167,6 @@ function Home() {
         isRecognizingRef.current = false;
         setListening(false);
         const data = await getGroqResponse(transcript);
-        console.log(data);
         handleCommand(data);
         setAiText(data.response);
         setUserText("");

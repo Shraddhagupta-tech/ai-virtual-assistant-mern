@@ -17,17 +17,15 @@ const Login = () => {
   const navigate = useNavigate();
   const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("1. Submit clicked");
+
     setLoading(true);
     try {
-      console.log("2. Sending request");
-
       let result = await axios.post(
         `${serverUrl}/api/auth/login`,
         { email, password },
         { withCredentials: true },
       );
-      console.log("3. Request successful");
+
       const userResult = await axios.get(`${serverUrl}/api/user/current`, {
         withCredentials: true,
       });
@@ -35,7 +33,6 @@ const Login = () => {
       setUserdata(userResult.data);
       navigate("/");
     } catch (error) {
-      console.log("4. Request failed:", error.message);
       console.log(error);
       setErr(
         error.response?.data?.message ||
@@ -44,7 +41,6 @@ const Login = () => {
       );
       setUserdata(null);
     } finally {
-      console.log("Finally executed");
       setLoading(false);
     }
   };

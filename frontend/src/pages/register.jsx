@@ -16,35 +16,29 @@ const Register = () => {
   const { serverUrl, userdata, setUserdata } = useContext(userDataContext);
   const navigate = useNavigate();
   useContext(userDataContext);
-  
-const handleSubmit = async (e) => {
-  e.preventDefault();
-  setLoading(true);
 
-  try {
-    const result = await axios.post(
-      `${serverUrl}/api/auth/register`,
-      { name, email, password },
-      { withCredentials: true }
-    );
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
 
-    console.log(result.data);
+    try {
+      const result = await axios.post(
+        `${serverUrl}/api/auth/register`,
+        { name, email, password },
+        { withCredentials: true },
+      );
+      setUserdata(result.data);
+      navigate("/customize");
+    } catch (error) {
+      console.log(error);
 
-    setUserdata(result.data);
-    navigate("/customize");
+      setErr(error.response?.data?.message || error.message);
 
-  } catch (error) {
-    console.log(error);
-
-    setErr(
-      error.response?.data?.message || error.message
-    );
-
-    setUserdata(null);
-  } finally {
-    setLoading(false);
-  }
-};
+      setUserdata(null);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div

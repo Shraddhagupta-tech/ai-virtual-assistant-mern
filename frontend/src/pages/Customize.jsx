@@ -20,7 +20,7 @@ function Customize() {
   const navigate = useNavigate();
   return (
     <div className="w-full min-h-screen bg-linear-to-t from-[black] to-[#030352] flex justify-center items-center flex-col p-5 relative overflow-y-auto">
-      <MdArrowBack className="absolute top-7.5 left-7.5 cursor-pointer text-white w-6.25 h-6.25" onClick={()=>{navigate("/home")}} />
+      <MdArrowBack className="absolute top-7.5 left-7.5 cursor-pointer text-white w-6.25 h-6.25" onClick={()=>{navigate("/")}} />
       <h1 className="text-white mb-10 text-[30px] text-center shrink-0 ">
         Select your <span className="text-blue-200">Assistant Image</span>
       </h1>

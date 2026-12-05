@@ -36,8 +36,6 @@ export const register = async (req, res) => {
 };
 
 export const login = async (req, res) => {
-  console.log("1. Login API called");
-  console.log("2. Request body:", req.body);
   try {
     const { email, password } = req.body;
     const user = await User.findOne({ email });
