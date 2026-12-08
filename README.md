@@ -1,9 +1,9 @@
 
-# Virtual Code AI – Intelligent Virtual Assistant
+# AI Virtual Assistant 
 
 An AI-powered virtual assistant platform built with the **MERN stack**, integrating the **Groq API** to deliver personalized AI conversations through voice.
 
-Virtual Code AI enables users to create and customize multiple AI assistants, define their personalities, interact through voice or text, and execute everyday actions using natural language commands.
+AI Virtual Assistant enables users to interact through voice and execute everyday actions using natural language commands.
 
 ## Demo
 
@@ -78,7 +78,7 @@ Create a `.env` file inside the backend directory:
 
 ```env
 PORT=5000
-MONGODB_URL=mongodb://127.0.0.1:27017/ai-virtual-assistent
+MONGODB_URL=mongodb://127.0.0.1:27017/ai-virtual-assistant
 JWT_SECRET=your_jwt_secret
 GROQ_API_KEY=your_groq_api_key
 ```
