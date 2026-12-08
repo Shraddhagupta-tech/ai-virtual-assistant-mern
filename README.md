@@ -110,14 +110,6 @@ Ensure your local MongoDB server is running before starting the backend.
 - Connected natural language commands with browser-based actions.
 - Built an end-to-end application covering frontend development, backend APIs, database operations, and AI integration.
 
-## Project Customizations
-
-The implementation uses a few technology choices tailored to the project:
-
-- **Groq API:** Used for AI response generation instead of Gemini.
-- **Local MongoDB:** Uses a locally hosted MongoDB database managed through MongoDB Compass.
-- **Predefined Avatars:** Provides a built-in collection of assistant images rather than custom image uploads through Cloudinary.
-
 ## Author
 
 **Shraddha Gupta**
